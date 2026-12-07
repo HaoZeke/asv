@@ -31,9 +31,10 @@ behavior are also set:
 
     .. versionadded:: 0.6.0
 
-      ``ASV_RUNNER_PATH`` may be set to provide a local installation of
+      ``ASV_RUNNER_PATH`` may be set to the directory containing the
+      ``asv_runner`` package directory to provide a local installation of
       ``asv_runner``, mostly used for the CI to ensure changes to ``asv_runner``
-      do not break ``asv``
+      do not break ``asv``.
 
 
 Custom environment variables

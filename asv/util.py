@@ -1394,11 +1394,11 @@ class ParsedPipDeclaration:
                 self.pkgname = git_url_match.group(3)
             declaration = declaration.replace(git_url_match.group(0), '', 1)
 
-        # Match local paths
+        # Match local paths (relative ./ or ../ chains, or multi-segment absolute paths)
         local_pattern = (
-            r'(\.\/[a-zA-Z0-9-_]+\/?'  # Relative path starting with ./
-            r'|\.\.\/[a-zA-Z0-9-_]+\/?'  # Relative path starting with ../
-            r'|\/\w+\/?)'  # Absolute path
+            r'(?:^|(?<=\s))'  # Start of string or preceded by whitespace
+            r'((?:\.{1,2}\/)+[a-zA-Z0-9._+-]+(?:\/[a-zA-Z0-9._+-]+)*\/?'
+            r'|(?:\/[a-zA-Z0-9._+-]+)+\/?)'
         )
         local_match = re.search(local_pattern, declaration)
 

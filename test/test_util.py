@@ -501,6 +501,48 @@ def mock_pip_caller(args):
                 'path': './numpy-dir',
             },
         ),
+        # Multi-segment relative local paths
+        (
+            "../asv_runner",
+            {
+                'pkgname': None,
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '../asv_runner',
+            },
+        ),
+        (
+            "../../org/asv_runner/",
+            {
+                'pkgname': None,
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '../../org/asv_runner/',
+            },
+        ),
+        # Multi-segment absolute local paths (e.g. ASV_RUNNER_PATH)
+        (
+            "asv_runner /home/runner/work/asv_runner/asv_runner",
+            {
+                'pkgname': 'asv_runner',
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '/home/runner/work/asv_runner/asv_runner',
+            },
+        ),
+        (
+            "-e /tmp/foo-1.0/bar.baz/asv_runner/",
+            {
+                'pkgname': None,
+                'specification': None,
+                'flags': ['-e'],
+                'is_editable': True,
+                'path': '/tmp/foo-1.0/bar.baz/asv_runner/',
+            },
+        ),
         # Package with dash
         (
             "my-package",
@@ -612,6 +654,10 @@ def pip_caller(args):
         ),
         # Test with a local path
         ("./localpackage/", ["install", "-v", "--upgrade", "./localpackage/"]),
+        (
+            "asv_runner /home/runner/work/asv_runner/asv_runner",
+            ["install", "-v", "--upgrade", "/home/runner/work/asv_runner/asv_runner"],
+        ),
         # Test with flags
         (
             "numpy --install-option=\"--prefix=/my/path\"",
