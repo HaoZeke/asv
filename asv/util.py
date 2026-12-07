@@ -1396,16 +1396,18 @@ class ParsedPipDeclaration:
 
         # Match local paths
         local_pattern = (
-            r'(\.\/[a-zA-Z0-9-_]+\/?'  # Relative path starting with ./
-            r'|\.\.\/[a-zA-Z0-9-_]+\/?'  # Relative path starting with ../
-            r'|\/\w+\/?)'  # Absolute path
+            r'(?:^|\s)('
+            r'(?:\.\.?\/)+[^\s]+'  # Relative path starting with ./ or ../
+            r'|\/[^\s]+'  # Absolute POSIX path (single or multi-segment)
+            r'|[a-zA-Z]:[\\/][^\s]+'  # Absolute Windows path
+            r')'
         )
         local_match = re.search(local_pattern, declaration)
 
         # If there's a local path match, remove it from the declaration
         if local_match:
             self.path = local_match.group(1)
-            declaration = declaration.replace(local_match.group(0), '', 1)
+            declaration = declaration.replace(local_match.group(1), '', 1)
 
         # Match flags
         flags_pattern = (

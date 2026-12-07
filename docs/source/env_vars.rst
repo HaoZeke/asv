@@ -33,7 +33,8 @@ behavior are also set:
 
       ``ASV_RUNNER_PATH`` may be set to provide a local installation of
       ``asv_runner``, mostly used for the CI to ensure changes to ``asv_runner``
-      do not break ``asv``
+      do not break ``asv``. It should point to the directory containing the
+      ``asv_runner`` package directory.
 
 
 Custom environment variables

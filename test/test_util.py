@@ -578,6 +578,49 @@ def mock_pip_caller(args):
                 'path': None,
             },
         ),
+        # Multi-segment absolute path with package name (e.g. ASV_RUNNER_PATH)
+        (
+            "asv_runner /home/runner/work/asv_runner/asv_runner",
+            {
+                'pkgname': 'asv_runner',
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '/home/runner/work/asv_runner/asv_runner',
+            },
+        ),
+        # Multi-segment absolute path with dots, hyphens, and editable flag
+        (
+            "-e /tmp/foo.bar/my-pkg/asv_runner/",
+            {
+                'pkgname': None,
+                'specification': None,
+                'flags': ['-e'],
+                'is_editable': True,
+                'path': '/tmp/foo.bar/my-pkg/asv_runner/',
+            },
+        ),
+        # Relative parent and multi-segment relative paths
+        (
+            "../asv_runner",
+            {
+                'pkgname': None,
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '../asv_runner',
+            },
+        ),
+        (
+            "asv_runner ../../work/asv_runner",
+            {
+                'pkgname': 'asv_runner',
+                'specification': None,
+                'flags': [],
+                'is_editable': False,
+                'path': '../../work/asv_runner',
+            },
+        ),
     ],
 )
 def test_parsed_pip_declaration(declaration, expected):
@@ -612,6 +655,10 @@ def pip_caller(args):
         ),
         # Test with a local path
         ("./localpackage/", ["install", "-v", "--upgrade", "./localpackage/"]),
+        (
+            "asv_runner /home/runner/work/asv_runner/asv_runner",
+            ["install", "-v", "--upgrade", "/home/runner/work/asv_runner/asv_runner"],
+        ),
         # Test with flags
         (
             "numpy --install-option=\"--prefix=/my/path\"",
