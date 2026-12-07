@@ -11,6 +11,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   PDM_BUILD_SCM_VERSION: "0.0.0"
 
@@ -27,32 +30,32 @@ jobs:
         runner_source: [pr, pypi]
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       # We need Python 3.9 always installed so multi-environment tests can run.
       - name: Set up Python 3.9
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.9"
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
 
       - name: Setup a browser for more tests
-        uses: browser-actions/setup-chrome@latest
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # latest
 
       - name: Install asv[test,hg,envs]
         run: python -m pip install -U pip && python -m pip install ".[test,hg,envs]"
 
       - name: Get asv_runner PR head to be tested
         if: matrix.runner_source == 'pr'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: airspeed-velocity/asv_runner
           ref: refs/pull/${{ inputs.pr_number }}/head

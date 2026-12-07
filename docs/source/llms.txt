@@ -1,0 +1,17 @@
+# airspeed velocity (asv)
+
+> A tool for benchmarking Python packages over their lifetime, recording runtime, memory consumption, and custom metrics across git and mercurial commit histories.
+
+Documentation: https://asv.readthedocs.io/
+Source: https://github.com/airspeed-velocity/asv
+
+## Documentation Sections
+
+- [Installing](installing.html): Installation via pip, conda, and virtual environment backends.
+- [Using asv](using.html): Running benchmarks, publishing HTML reports, and comparing commits.
+- [Writing Benchmarks](writing_benchmarks.html): Benchmark classes, parameterization, setup/teardown, and custom trackers.
+- [Configuration (`asv.conf.json`)](asv.conf.json.html): Matrix, environment types (virtualenv, conda, mamba, rattler, existing), and repository settings.
+- [Command-Line Reference](commands.html): Subcommands (`run`, `continuous`, `compare`, `publish`, `preview`, `find`, `check`, `rm`, `machine`).
+- [Step Detection](step_detection.html): Regression detection algorithm and thresholds.
+- [Tuning](tuning.html): Reducing measurement noise and CPU affinity settings.
+- [Developer Guide](dev.html): Architecture and contributing guidelines.

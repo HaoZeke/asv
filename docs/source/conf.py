@@ -74,6 +74,7 @@ pygments_dark_style = "one-dark"
 html_theme = "furo"
 html_favicon = "_static/swallow.ico"
 html_static_path = ["_static"]
+html_extra_path = ["robots.txt", "llms.txt"]
 html_theme_options = {
     "source_repository": "https://github.com/airspeed-velocity/asv/",
     "source_branch": "main",
