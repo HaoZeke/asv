@@ -6,7 +6,7 @@ from importlib_metadata import version as get_version
 # needs_sphinx = '1.0'
 
 intersphinx_mapping = {
-    "python": (" https://docs.python.org/3/", None),
+    "python": ("https://docs.python.org/3/", None),
     "asv_runner": ("https://airspeed-velocity.github.io/asv_runner/", None),
 }
 
@@ -72,8 +72,10 @@ pygments_dark_style = "one-dark"
 # -- Options for HTML output ----------------------------------------------
 
 html_theme = "furo"
+html_baseurl = "https://asv.readthedocs.io/en/stable/"
 html_favicon = "_static/swallow.ico"
 html_static_path = ["_static"]
+html_extra_path = ["robots.txt", "llms.txt"]
 html_theme_options = {
     "source_repository": "https://github.com/airspeed-velocity/asv/",
     "source_branch": "main",

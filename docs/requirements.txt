@@ -1,0 +1,11 @@
+# Pinned documentation build constraints for Sphinx HTML / Read the Docs builds.
+# Used via `pip install -c docs/requirements.txt -e ".[doc]"`.
+astroid==3.3.8
+furo==2024.8.6
+importlib-metadata==8.5.0
+setuptools==75.6.0
+sphinx==8.1.3
+sphinx-autoapi==3.4.0
+sphinx-collapse==0.1.3
+sphinxcontrib-bibtex==2.6.3
+sphinxcontrib-katex==0.9.10
